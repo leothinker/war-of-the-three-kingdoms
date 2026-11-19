@@ -101,7 +101,7 @@ const cards = {
     },
   },
   chixueqingfeng: {
-    derivation: "ol_puyuan",
+    derivation: "jsrg_xiahouen",
     bingzhu: ["赵云"],
     cardcolor: "spade",
     type: "equip",
@@ -114,13 +114,80 @@ const cards = {
       equipValue: 6.7,
     },
   },
+  hschenzhi_poker: {
+    type: "poker",
+    fullskin: true,
+    noname: true,
+    image: (card) => `image/card/lukai_${card.suit}.png`,
+  },
+  chunqiubi: {
+    derivation: "chenshou",
+    cardcolor: "heart",
+    type: "equip",
+    subtype: "equip5",
+    skills: ["chunqiubi_skill"],
+    fullskin: true,
+    destroy: true,
+    ai: {
+      basic: {
+        equipValue: 5,
+        order: (card, player) => {
+          const equipValue = get.equipValue(card, player) / 20
+          return player?.hasSkillTag("reverseEquip")
+            ? 8.5 - equipValue
+            : 8 + equipValue
+        },
+        useful: 2,
+        value: (card, player, index, method) => {
+          if (
+            !player.getCards("e").includes(card) &&
+            !player.canEquip(card, true)
+          ) {
+            return 0.01
+          }
+          const info = get.info(card)
+          const current = player.getEquip(info.subtype)
+          const value =
+            current && card !== current && get.value(current, player)
+          let equipValue = info.ai.equipValue || info.ai.basic.equipValue
+          if (typeof equipValue === "function") {
+            if (method === "raw") {
+              return equipValue(card, player)
+            }
+            if (method === "raw2") {
+              return equipValue(card, player) - value
+            }
+            return Math.max(0.1, equipValue(card, player) - value)
+          }
+          if (typeof equipValue !== "number") {
+            equipValue = 0
+          }
+          if (method === "raw") {
+            return equipValue
+          }
+          if (method === "raw2") {
+            return equipValue - value
+          }
+          return Math.max(0.1, equipValue - value)
+        },
+      },
+      result: {
+        target: (player, target, card) => get.equipResult(player, target, card),
+      },
+    },
+    async onLose({ player }) {
+      if (player.getStat().skill.chunqiubi_skill) {
+        delete player.getStat().skill.chunqiubi_skill
+      }
+    },
+  },
   huhaibi: {
     audio: true,
     fullskin: true,
     type: "equip",
-    derivation: "luoguanzhong",
+    derivation: "ym_luoguanzhong",
     subtype: "equip5",
-    bingzhu: ["luoguanzhong"],
+    bingzhu: ["ym_luoguanzhong"],
     cardcolor: "spade",
     skills: ["huhaibi_skill"],
     destroy: true,

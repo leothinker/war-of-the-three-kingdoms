@@ -147,7 +147,7 @@
   "right_click": "pause",
   "sort": "type_sort",
   "cards": ["standard", "extra", "refresh"],
-  "characters": ["refresh", "reshenhua", "yijiang", "sp"],
+  "characters": ["refresh", "reshenhua", "yijiang", "sp", "jsrg", "sxrm"],
   "moderned_characters": ["standard"],
   "moderned_modes": ["guozhan"],
   "connect_characters": ["standard", "shenhua", "refresh", "reshenhua", "old"],

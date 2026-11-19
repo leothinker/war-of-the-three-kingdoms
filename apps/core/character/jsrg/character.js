@@ -112,20 +112,86 @@ const characters = {
     skills: ["jsrgshelun", "jsrgfayi"],
     clans: ["太原王氏"],
   },
-
   // 承
-  jsrg_chendeng: {
+  jsrg_sunce: {
+    sex: "male",
+    group: "wu",
+    hp: 4,
+    skills: ["jsrgduxing", "jsrgzhiheng", "jsrgzhasi", "jsrgbashi"],
+    isZhugong: true,
+  },
+  jsrg_xugong: {
+    sex: "male",
+    group: "wu",
+    hp: 3,
+    skills: ["jsrgbiaozhao", "jsrgyechou"],
+  },
+  yanfuren: {
+    sex: "female",
+    group: "qun",
+    hp: 3,
+    skills: ["channi", "nifu"],
+    names: "严|null",
+  },
+  jsrg_chunyuqiong: {
+    sex: "male",
+    group: "qun",
+    hp: 4,
+    skills: ["jsrgcangchu", "jsrgshishou"],
+    dieAudios: ["re_chunyuqiong"],
+    names: "淳于|琼",
+  },
+  re_taoqian: {
     sex: "male",
     group: "qun",
     hp: 3,
-    skills: ["jsrglunshi", "jsrgguitu"],
+    skills: ["zhaohuo", "reyixiang", "reyirang"],
   },
-  jsrg_guanyu: {
+  yuantanyuanshang: {
     sex: "male",
-    group: "shu",
+    group: "qun",
+    hp: 4,
+    skills: ["neifa"],
+    names: "袁|谭-袁|尚",
+  },
+  sp_gaolan: {
+    sex: "male",
+    group: "qun",
+    hp: 4,
+    skills: ["spjungong", "spdengli"],
+  },
+  quyi: {
+    sex: "male",
+    group: "qun",
+    hp: 4,
+    skills: ["fuqi", "jiaozi"],
+  },
+  caosong: {
+    sex: "male",
+    group: "wei",
+    hp: 4,
+    skills: ["cslilu", "csyizheng"],
+  },
+  jsrg_xuyou: {
+    sex: "male",
+    group: "wei",
+    hp: 3,
+    skills: ["jsrglipan", "jsrgqingxi", "jsrgjinmie"],
+    doubleGroup: ["qun", "wei"],
+  },
+  jsrg_lvbu: {
+    sex: "male",
+    group: "qun",
     hp: 5,
-    skills: ["jsrgguanjue", "jsrgnianen"],
-    groupBorder: "wei",
+    skills: ["jsrgwuchang", "jsrgqingjiao", "jsrgchengxu"],
+    doubleGroup: ["qun", "shu"],
+  },
+  jsrg_zhanghe: {
+    sex: "male",
+    group: "wei",
+    hp: 4,
+    skills: ["jsrgqiongtu", "jsrgxianzhao"],
+    doubleGroup: ["qun", "wei"],
   },
   jsrg_zoushi: {
     sex: "female",
@@ -134,64 +200,39 @@ const characters = {
     names: "邹|null",
     skills: ["jsrgguyin", "jsrgzhangdeng"],
   },
-  zhenmi: {
+  jsrg_guanyu: {
+    sex: "male",
+    group: "shu",
+    hp: 5,
+    skills: ["jsrgguanjue", "jsrgnianen"],
+    groupBorder: "wei",
+  },
+  jsrg_chendeng: {
+    sex: "male",
+    group: "qun",
+    hp: 3,
+    skills: ["jsrglunshi", "jsrgguitu"],
+  },
+  jsrg_zhenji: {
     sex: "female",
     group: "qun",
     hp: 3,
     skills: ["jsrgjixiang", "jsrgchengxian"],
-  },
-  jsrg_zhanghe: {
-    sex: "male",
-    group: "wei",
-    hp: 4,
-    skills: ["jsrgqiongtu", "jsrgxianzhu"],
-    doubleGroup: ["wei", "qun"],
   },
   jsrg_zhangliao: {
     sex: "male",
     group: "qun",
     hp: 4,
     skills: ["jsrgzhengbing", "jsrgtuwei"],
-    doubleGroup: ["wei", "qun"],
+    doubleGroup: ["qun", "wei"],
   },
-  jsrg_xuyou: {
+  // 转
+  jsrg_guojia: {
     sex: "male",
     group: "wei",
     hp: 3,
-    skills: ["jsrglipan", "jsrgqingxi", "jsrgjinmie"],
-    doubleGroup: ["wei", "qun"],
+    skills: ["jsrgqingzi", "jsrgdingce", "jsrgzhenfeng"],
   },
-  jsrg_lvbu: {
-    sex: "male",
-    group: "qun",
-    hp: 5,
-    skills: ["jsrgwuchang", "jsrgqingjiao", "jsrgchengxu"],
-    doubleGroup: ["shu", "qun"],
-  },
-  jsrg_chunyuqiong: {
-    sex: "male",
-    group: "qun",
-    hp: 4,
-    skills: ["jsrgcangchu", "jsrgshishou"],
-    img: "image/character/re_chunyuqiong.jpg",
-    dieAudios: ["re_chunyuqiong"],
-    names: "淳于|琼",
-  },
-  jsrg_xugong: {
-    sex: "male",
-    group: "wu",
-    hp: 3,
-    skills: ["jsrgbiaozhao", "jsrgyechou"],
-    img: "image/character/re_xugong.jpg",
-  },
-  jsrg_sunce: {
-    sex: "male",
-    group: "wu",
-    hp: 4,
-    skills: ["jsrgduxing", "jsrgzhiheng", "jsrgzhasi", "jsrgbashi"],
-    isZhugong: true,
-  },
-  // 转
   jsrg_zhangfei: {
     sex: "male",
     group: "shu",
@@ -241,13 +282,38 @@ const characters = {
     hp: 3,
     skills: ["jsrgmanjuan", "jsrgyangming"],
   },
+  caimaozhangyun: {
+    sex: "male",
+    group: "wei",
+    hp: 4,
+    skills: ["lianzhou", "jinglan"],
+    names: "蔡|瑁-张|允",
+  },
+  jianggan: {
+    sex: "male",
+    group: "wei",
+    hp: 3,
+    skills: ["weicheng", "daoshu"],
+  },
+  huangchengyan: {
+    sex: "male",
+    group: "qun",
+    hp: 3,
+    skills: ["guanxu", "yashi"],
+  },
+  re_kanze: {
+    sex: "male",
+    group: "wu",
+    hp: 3,
+    skills: ["xiashu", "rekuanshi"],
+    dieAudios: ["kanze"],
+  },
   jsrg_hansui: {
     sex: "male",
     group: "qun",
     hp: 4,
     skills: ["jsrgniluan", "jsrghuchou", "jsrgjiemeng"],
     isZhugong: true,
-    img: "image/character/xin_hansui.jpg",
   },
   jsrg_zhangchu: {
     sex: "female",
@@ -265,19 +331,12 @@ const characters = {
     img: "image/character/tw_xiahouen.jpg",
     dieAudios: ["tw_xiahouen"],
   },
-  jsrg_guojia: {
-    sex: "male",
-    group: "wei",
-    hp: 3,
-    skills: ["jsrgqingzi", "jsrgdingce", "jsrgzhenfeng"],
-  },
   jsrg_fanjiangzhangda: {
     sex: "male",
     group: "wu",
     hp: 5,
     names: "范|强-张|达",
     skills: ["jsrgfushan"],
-    img: "image/character/fanjiangzhangda.jpg",
   },
   // 合
   jsrg_zhugeliang: {
@@ -286,6 +345,7 @@ const characters = {
     hp: 3,
     names: "诸葛|亮",
     skills: ["jsrgwentian", "jsrgchushi", "jsrgyinlve"],
+    clans: ["琅琊诸葛氏"],
   },
   jsrg_jiangwei: {
     sex: "male",
@@ -341,6 +401,18 @@ const characters = {
     hp: 4,
     skills: ["jsrglonglin", "jsrgzhendan"],
   },
+  caoshuang: {
+    sex: "male",
+    group: "wei",
+    hp: 4,
+    skills: ["shanzhuan", "tuogu"],
+  },
+  ol_wenqin: {
+    sex: "male",
+    group: "wei",
+    hp: 4,
+    skills: ["olguangao", "olhuiqi"],
+  },
   jsrg_gaoxiang: {
     sex: "male",
     group: "shu",
@@ -361,7 +433,6 @@ const characters = {
     hp: 4,
     names: "卫|温-诸葛|直",
     skills: ["jsrgfuhai"],
-    img: "image/character/re_weiwenzhugezhi.jpg",
     dieAudios: ["weiwenzhugezhi"],
   },
   jsrg_zhangxuan: {
@@ -369,18 +440,30 @@ const characters = {
     group: "wu",
     hp: 4,
     skills: ["jsrgtongli", "jsrgshezang"],
-    img: "image/character/zhangxuan.jpg",
     dieAudios: ["zhangxuan"],
+  },
+  chentai: {
+    sex: "male",
+    group: "wei",
+    hp: 4,
+    skills: ["dcctjiuxian", "dcchenyong"],
+    clans: ["颍川陈氏"],
   },
   jsrg_guozhao: {
     sex: "female",
     group: "wei",
     hp: 3,
     skills: ["jsrgpianchong", "jsrgzunwei"],
-    img: "image/character/guozhao.jpg",
     dieAudios: ["guozhao"],
   },
   // 衰
+  jsrg_yuanshao: {
+    sex: "male",
+    group: "qun",
+    hp: 4,
+    skills: ["jsrgzhimeng", "jsrgtianyu", "jsrgzhuni", "jsrghezhi"],
+    isZhugong: true,
+  },
   jsrg_liubiao: {
     sex: "male",
     group: "qun",
@@ -397,14 +480,7 @@ const characters = {
     sex: "male",
     group: "qun",
     hp: 4,
-    skills: ["mbsaojian"],
-  },
-  jsrg_yuanshao: {
-    sex: "male",
-    group: "qun",
-    hp: 4,
-    skills: ["jsrgzhimeng", "jsrgtianyu", "jsrgzhuni", "jsrghezhi"],
-    isZhugong: true,
+    skills: ["jsrgsaojian"],
   },
   jsrg_zhanghuan: {
     sex: "male",
@@ -451,31 +527,12 @@ const characters = {
     skills: ["jsrgruzong", "jsrgdaoren"],
   },
   // 兴
-  jsrg_tufashujineng: {
-    sex: "male",
-    group: "qun",
-    hp: 4,
-    skills: ["jsrgqinrao", "jsrgfuran"],
-    names: "秃发|树机能",
-  },
-  jsrg_dengai: {
+  jsrg_simazhao: {
     sex: "male",
     group: "wei",
     hp: 4,
-    skills: ["jsrgpiqi", "jsrgzhoulin"],
-  },
-  jsrg_limi: {
-    sex: "male",
-    group: "shu",
-    groupBorder: "jin",
-    hp: 3,
-    skills: ["jsrgciyin", "jsrgchendu"],
-  },
-  jsrg_wangjun: {
-    sex: "male",
-    group: "jin",
-    hp: 4,
-    skills: ["jsrgchengliu", "jsrgjianlou"],
+    skills: ["jsrgqiantun", "jsrgxiezheng", "jsrgzhaoxiong"],
+    names: "司马|昭",
   },
   jin_jsrg_simazhao: {
     sex: "male",
@@ -486,12 +543,11 @@ const characters = {
     skills: ["jsrgweisi", "jsrgxiezheng", "jsrgdangyi"],
     names: "司马|昭",
   },
-  jsrg_simazhao: {
+  jsrg_dengai: {
     sex: "male",
     group: "wei",
     hp: 4,
-    skills: ["jsrgqiantun", "jsrgxiezheng", "jsrgzhaoxiong"],
-    names: "司马|昭",
+    skills: ["jsrgpiqi", "jsrgzhoulin"],
   },
   jsrg_zhugedan: {
     sex: "male",
@@ -499,6 +555,20 @@ const characters = {
     hp: 4,
     skills: ["jsrgzuozhan", "jsrgcuibing", "jsrglangan"],
     names: "诸葛|诞",
+    clans: ["琅琊诸葛氏"],
+  },
+  jsrg_wenyang: {
+    sex: "male",
+    group: "wei",
+    hp: 4,
+    skills: ["jsrgfuzhen"],
+  },
+  jsrg_limi: {
+    sex: "male",
+    group: "shu",
+    groupBorder: "jin",
+    hp: 3,
+    skills: ["jsrgciyin", "jsrgchendu"],
   },
   jsrg_lukang: {
     sex: "male",
@@ -507,31 +577,38 @@ const characters = {
     skills: ["jsrgzhuwei", "jsrgkuangjian"],
     clans: ["吴郡陆氏"],
   },
-  jsrg_wenyang: {
+  jsrg_tufashujineng: {
     sex: "male",
-    group: "wei",
+    group: "qun",
     hp: 4,
-    skills: ["jsrgfuzhen"],
+    skills: ["jsrgqinrao", "jsrgfuran"],
+    names: "秃发|树机能",
   },
-  simaliang: {
+  jsrg_wangjun: {
+    sex: "male",
+    group: "jin",
+    hp: 4,
+    skills: ["jsrgchengliu", "jsrgjianlou"],
+  },
+  jsrg_simaliang: {
     sex: "male",
     group: "jin",
     hp: 3,
     maxHp: 4,
-    skills: ["sheju", "zuwang"],
+    skills: ["jsrgsheju", "jsrgzuwang"],
     names: "司马|亮",
   },
-  malong: {
+  jsrg_malong: {
     sex: "male",
     group: "jin",
     hp: 4,
-    skills: ["fennan", "xunji"],
+    skills: ["jsrgfennan", "jsrgxunji"],
   },
-  jiananfeng: {
+  jsrg_jiananfeng: {
     sex: "female",
     group: "jin",
     hp: 3,
-    skills: ["shanzheng", "xiongbao", "liedu"],
+    skills: ["jsrgshanzheng", "jsrgxiongbao", "jsrgliedu"],
   },
 }
 

@@ -152,14 +152,123 @@ const translates = {
   rumo: "入魔",
   rumo_info: "入魔后，每轮结束时，若本轮你未造成过伤害，你失去1点体力。",
 
-  luoguanzhong: "罗贯中",
-  zhuhun: "著魂",
-  zhuhun_info:
+  jd_simayan: "司马炎",
+  jdjuqi: "举棋",
+  jdjuqi_info:
+    "转换技，阳：准备阶段，你摸三张牌/其他角色的准备阶段，其可以展示并交给你一张黑色手牌；阴：准备阶段，你本回合使用牌无次数限制且伤害+1/其他角色的准备阶段，其可以展示并交给你一张红色手牌。",
+  jdfengtu: "封土",
+  jdfengtu_info:
+    "当一名其他角色死亡后，你可以令一名未以此法减少过体力上限的角色减1点体力上限，然后其获得死亡角色位置每轮的额定回合。",
+  jdtaishi: "泰始",
+  jdtaishi_info:
+    "主公技，限定技，一名角色的回合开始前，你可以令所有隐匿角色依次登场。",
+  jdtaishi_info_guozhan:
+    "主公技，限定技，一名角色的回合开始前，你可以令场上所有存在未明置武将牌的角色依次明置所有武将牌。",
+
+  hs_caohuan: "青史曹奂",
+  hs_caohuan_prefix: "青史",
+  hsjunwei: "君威",
+  hsjunwei_info:
+    "每回合限一次，你可以将两张颜色相同的牌当【无懈可击】使用，生效后你可以为目标普通锦囊牌选择另外至多两名额外目标角色。",
+  hsmoran: "默然",
+  hsmoran_info:
+    "锁定技，当你受到伤害后，你选择于一至三个回合结束后（包含此回合）摸两倍所选回合数量的牌，在此过程中你的所有技能失效。",
+
+  hs_liuxuan: "青史刘璿",
+  hs_liuxuan_prefix: "青史",
+  hssifen: "俟奋",
+  hssifen_info:
+    "出牌阶段限一次，你可以令一名其他角色将任意张手牌当一张【决斗】使用，然后你摸两张牌且本阶段内你可以将等量张红色牌当一张【决斗】对其使用。",
+  hsfunan: "赴难",
+  hsfunan_info:
+    "主公技，每回合限一次，当你需要使用或打出【杀】时，你可以令其他蜀势力角色选择是否替你使用或打出【杀】（视为由你使用或打出），若没有角色响应，你失去1点体力并摸两张牌。",
+
+  hs_sunhao: "青史孙皓",
+  hs_sunhao_prefix: "青史",
+  hsshezuo: "设座",
+  hsshezuo_info:
+    "准备阶段，你可以选择一项，令本回合下次拼点结束后没赢的角色执行：1.依次弃置两张牌，不足则失去等量体力；2.横置并受到1点火焰伤害；3.将所有手牌当一张普通锦囊牌使用。出牌阶段限一次，你可以摸一张牌并拼点。",
+
+  hs_liuxie: "青史刘协",
+  hs_liuxie_prefix: "青史",
+  hsjixu: "济恤",
+  hsjixu_info:
+    "出牌阶段每个角色组合限一次，你可以选择两名角色，若这些角色手牌数之和小于任意两名除其外的角色，你观看牌堆顶的三张牌并交给这些角色（每名角色至少一张）。",
+  hsyouchong: "优崇",
+  hsyouchong_info:
+    "每回合限一次，当你需要使用基本牌时，你可以令任意名手牌数多于你的角色选择是否将三张牌当此牌替你使用。",
+
+  chenshou: "青史陈寿",
+  chenshou_prefix: "青史",
+  hschenzhi_poker: "扑克",
+  hschenzhi_poker_info:
+    "官方基础版产品不提供扑克牌，需要自行准备。因此在不使用带有牌背的牌套的情况下，扑克牌的牌背会与普通游戏牌不同。",
+  hschenzhi: "沉滞",
+  hschenzhi_info:
+    "锁定技，当你摸牌时，改为从一副扑克牌中摸牌（包括起始手牌）；扑克牌拥有独立的弃牌堆。",
+  hsdianmo: "点墨",
+  hsdianmo_info:
+    "准备阶段或当你每回合首次受到伤害后，你可以观看两个转化牌类的技能，选择其中一个获得（至多四个）或替换一个以此法获得的技能，然后摸空置的技能数张牌。",
+  hszaibi: "载笔",
+  hszaibi_info:
+    "出牌阶段限一次，你可以重铸至少两张点数连续的牌，将游戏外的【春秋笔】置入装备区。",
+  chunqiubi: "春秋笔",
+  chunqiubi_skill: "春秋笔",
+  chunqiubi_info:
+    "出牌阶段限一次，你可以随机选择一项，然后令一名角色从此项开始正序或逆序依次执行所有项：起，失去1点体力；承，摸已损失体力值张牌；转，回复1点体力；合，弃置已损失体力值张手牌（不足则全弃）。此牌离开装备区时销毁。",
+
+  ym_jsrg_diaochan: "梦貂蝉",
+  ym_jsrg_diaochan_prefix: "梦",
+  ymdiyu: "低语",
+  ymdiyu_info: `每轮开始时，你可以令一名角色本轮造成的伤害+1，然后你选择${get.poptip("benghuai")}、${get.poptip("tongji")}、${get.poptip("olbihun")}、${get.poptip("dcyiju")}中一个未选择过的技能令其获得。`,
+  ymfuyi: "拂衣",
+  ymfuyi_info:
+    "当你成为【杀】的目标时，你可以令一名角色也成为此【杀】的目标并令所有目标角色各摸一张牌；当此【杀】被一名目标角色抵消后，此【杀】对其他目标角色无效。",
+  ymjiuji: "就计",
+  ymjiuji_info:
+    "每轮结束后，你可以令两名角色依次执行一个仅能对对方使用牌且双方技能互换的额外回合。",
+  olbihun: "弼昏",
+  olbihun_info:
+    "锁定技，当你使用牌指定其他角色为目标后，若你的手牌数大于手牌上限，你取消此牌，然后若此牌仅指定一名角色为目标，其获得之。",
+  dcyiju: "义拒",
+  dcyiju_info: "锁定技，当其他角色使用牌指定你为唯一目标后，你弃置一张牌。",
+
+  ym_guanyinping: "春秋关银屏",
+  ym_guanyinping_prefix: "春秋",
+  ymsaxue: "洒血",
+  ymsaxue_info:
+    "准备阶段，你可以横置两名角色，然后令一名其他角色对你与其造成共计2点火焰伤害。",
+  ymxianfeng: "衔锋",
+  ymxianfeng_info:
+    "当你受到1点伤害后，你可以弃置伤害来源一张牌，若此牌花色为本回合首次进入弃牌堆，你获得之。",
+
+  ym_zhangxingcai: "春秋张星彩",
+  ym_zhangxingcai_prefix: "春秋",
+  ymhengren: "横刃",
+  ymhengren_info:
+    "转换技，阳/阴：其他角色的出牌阶段开始时/结束时，若其本阶段有【杀】的剩余使用次数，你可以使用一张【杀】（将计入其使用次数且伤害+1）。",
+  ymdanjue: "胆决",
+  ymdanjue_info:
+    "当与你距离1以内的角色成为【杀】的目标后，你可以令此【杀】不计入次数，然后其摸一张牌并可以交给你一张牌。",
+
+  ym_zhaoxiang: "春秋赵襄",
+  ym_zhaoxiang_prefix: "春秋",
+  ymqianling: "潜聆",
+  ymqianling_info:
+    "出牌阶段限两次，你可以令至多三名角色与你展示手牌，然后你可以与其中一名黑色手牌数与你相同的角色交换手牌。",
+  ymqueying: "雀影",
+  ymqueying_info:
+    "若你的手牌数小于体力上限，你可以获得一张【影】，视为使用一张【杀】或【闪】。",
+
+  ym_luoguanzhong: "春秋罗贯中",
+  ym_luoguanzhong_prefix: "春秋",
+  ymzhuhun: "著魂",
+  ymzhuhun_info:
     "游戏开始时，你随机亮出四张未加入游戏的武将牌，确认后洗混扣置（仅对你可见），然后你摸等量的牌并在每张扣置的武将牌上正面朝上放置一张手牌，称为“魂”。",
-  jingshi: "经世",
-  jingshi_info: `其他角色回合开始时，其可以根据“魂”的提示猜测并翻开一张扣置的武将牌，若猜对，你摸两张牌并可以交给其两张牌。当所有武将牌被翻开后，你移去这些牌并再次发动${get.poptip("zhuhun")}。`,
-  ranhan: "染瀚",
-  ranhan_info: `出牌阶段限一次，你可以弃置场上任意张花色各不同的牌，将游戏外的${get.poptip("huhaibi")}置入装备区。`,
+  ymjingshi: "经世",
+  ymjingshi_info: `其他角色回合开始时，其可以根据“魂”的提示猜测并翻开一张扣置的武将牌，若猜对，你摸两张牌并可以交给其两张牌。当所有武将牌被翻开后，你移去这些牌并再次发动${get.poptip("zhuhun")}。`,
+  ymranhan: "染瀚",
+  ymranhan_info: `出牌阶段限一次，你可以弃置场上任意张花色各不同的牌，将游戏外的${get.poptip("huhaibi")}置入装备区。`,
   huhaibi: "湖海笔",
   huhaibi_info:
     "结束阶段或当此牌置入你的装备区后，你可以调整笔上势力的顺序；笔上相邻势力的角色互相造成的伤害+1；此牌离开你的装备区时销毁。",
@@ -167,7 +276,7 @@ const translates = {
   huhaibi_skill_info:
     "结束阶段或当此牌置入你的装备区后，你可以调整笔上势力的顺序；笔上相邻势力的角色互相造成的伤害+1；此牌离开你的装备区时销毁。",
   huhaibi_append:
-    '<span class="text" style="font-family: yuanli">话说天下大势，分久必合，合久必分。</span>',
+    '<span class="text" style="font-family: yuanli">“话说天下大势，分久必合，合久必分。”</span>',
 }
 
 export default translates

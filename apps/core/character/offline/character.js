@@ -49,11 +49,74 @@ const characters = {
   //   skills: ["huanhuo", "olqingshi"],
   //   names: "null|null",
   // },
-  luoguanzhong: {
+  jd_simayan: {
+    sex: "male",
+    group: "jin",
+    hp: 3,
+    skills: ["jdjuqi", "jdfengtu", "jdtaishi"],
+    isZhugong: true,
+    names: "司马|炎",
+  },
+  hs_caohuan: {
+    sex: "male",
+    group: "wei",
+    hp: 3,
+    skills: ["hsjunwei", "hsmoran"],
+  },
+  hs_liuxuan: {
+    sex: "male",
+    group: "shu",
+    hp: 4,
+    skills: ["hssifen", "hsfunan"],
+    isZhugong: true,
+  },
+  hs_sunhao: {
+    sex: "male",
+    group: "wu",
+    hp: 5,
+    skills: ["hsshezuo"],
+  },
+  hs_liuxie: {
+    sex: "male",
+    group: "qun",
+    hp: 3,
+    skills: ["hsjixu", "hsyouchong"],
+  },
+  chenshou: {
+    sex: "male",
+    group: "shu",
+    hp: 3,
+    skills: ["hschenzhi", "hsdianmo", "hszaibi"],
+  },
+  ym_jsrg_diaochan: {
+    sex: "female",
+    group: "shu",
+    hp: 3,
+    skills: ["ymdiyu", "ymfuyi", "ymjiuji"],
+  },
+  ym_guanyinping: {
+    sex: "female",
+    group: "shu",
+    hp: 4,
+    skills: ["ymsaxue", "ymxianfeng"],
+  },
+  ym_zhangxingcai: {
+    sex: "female",
+    group: "shu",
+    hp: 4,
+    skills: ["ymhengren", "ymdanjue"],
+  },
+  ym_zhaoxiang: {
+    sex: "female",
+    group: "shu",
+    hp: 4,
+    skills: ["ymqianling", "ymqueying"],
+  },
+  ym_luoguanzhong: {
     sex: "male",
     group: "qun",
     hp: 4,
-    skills: ["zhuhun", "jingshi", "ranhan"],
+    skills: ["ymzhuhun", "ymjingshi", "ymranhan"],
   },
 }
 
