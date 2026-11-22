@@ -17929,7 +17929,9 @@ export default {
     //priority:2,
     audio: "botu",
     filter(event, player) {
-      const history = player.getHistory("useCard")
+      const history = player.getHistory("useCard", (evt) =>
+        evt.isPhaseUsing(player),
+      )
       const suits = []
       const types = []
       for (const item of history) {

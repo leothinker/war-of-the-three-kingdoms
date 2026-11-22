@@ -1565,6 +1565,7 @@ const skills = {
     enable: "phaseUse",
     usable: 1,
     audio: 2,
+    audioname: ["re_zhonghui"],
     filter(event, player) {
       return player.getExpansions("quanji").length > 0
     },
@@ -1579,6 +1580,7 @@ const skills = {
       backup(links, player) {
         return {
           audio: "paiyi",
+          audioname: ["re_zhonghui"],
           filterTarget: true,
           filterCard() {
             return false

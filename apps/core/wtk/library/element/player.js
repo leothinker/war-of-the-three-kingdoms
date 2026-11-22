@@ -16439,7 +16439,7 @@ export class Player extends HTMLDivElement {
           this.addSkill(skills)
         }
       }
-      game.addGlobalSkill("equipEnableSkill")
+      game.addGlobalSkill("_equipEnable")
     }
   }
   $addVirtualJudge(VCard, cards) {

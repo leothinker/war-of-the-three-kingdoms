@@ -8,32 +8,37 @@ window.wtk_package = {
     reshenhua: "界神话再临",
     yijiang: "一将之魂",
     sp: "将星",
-    offline: "线下专属",
+    offline: "特卡",
+
+
 
     feihongyingxue: "飞鸿印雪",
     shenwu: "神武再世",
     newjiang: "一将成名",
-    shiji: "始计篇",
-
     sb: "谋攻篇",
-    // yingbian: "文德武备",
-
+    shiji: "始计篇",
     jsrg: "江山如故",
-    sp2: "将星归汉",
-
+    clan: "门阀士族",
+    yingbian: "文德武备",
     sbfm: "上兵伐谋",
     // mouding: "谋定天下",
-    clan: "门阀士族",
-
     bingshi: "兵势篇",
+    junwei:'威系列',
+    	swordsman: "武侠篇",
+laoyouji: "友系列",
+junzi:'君子六艺',
+
+
+    sp2: "将星归汉",
+longxue: "龙血玄黄",
+
+
 
     sxrm: "蚀心入魔",
 
     tianshui: "天水濯名",
     yanling: "雁翎耀光",
     old: "往昔龙吟",
-
-    // xia: "武侠",
 
     scl: "王者之战",
   },

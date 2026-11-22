@@ -6819,14 +6819,14 @@ const skills = {
       if (Array.isArray(cards[1])) {
         for (const card of cards[1]) {
           if (get.position(card, true) === "o") {
-            players[0].equip(card)
+            await players[0].equip(card)
           }
         }
       }
       if (Array.isArray(cards[0])) {
         for (const card of cards[0]) {
           if (get.position(card, true) === "o") {
-            players[1].equip(card)
+            await players[1].equip(card)
           }
         }
       }

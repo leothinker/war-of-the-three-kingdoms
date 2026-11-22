@@ -10,7 +10,8 @@ export default {
           .getVCards("j", (vcard) => {
             if (get.type(vcard) !== "delay") {
               false
-            } else if (!vcard.storage?.equipEnable) {
+            }
+            if (!vcard.storage?.equipEnable) {
               return false
             }
             return vcard.cards.some((card) => get.type(card) === "equip")
@@ -33,7 +34,8 @@ export default {
           .getVCards("j", (vcard) => {
             if (get.type(vcard) !== "delay") {
               false
-            } else if (!vcard.storage?.equipEnable) {
+            }
+            if (!vcard.storage?.equipEnable) {
               return false
             }
             return vcard.cards.some((card) => get.type(card) === "equip")
@@ -55,7 +57,8 @@ export default {
         const vcards = player.getVCards("j", (vcard) => {
           if (get.type(vcard) !== "delay") {
             false
-          } else if (!vcard.storage?.equipEnable) {
+          }
+          if (!vcard.storage?.equipEnable) {
             return false
           }
           return vcard.cards.some((card) => get.type(card) === "equip")

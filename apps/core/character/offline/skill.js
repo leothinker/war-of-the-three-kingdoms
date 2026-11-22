@@ -238,6 +238,26 @@ const skills = {
   },
   // 挈挟
   qiexie: {
+    mod: {
+      aiValue(player, card, num) {
+        if (card.name.indexOf("qiexie_") === -1 || get.position(card) !== "e") {
+          return num
+        }
+        const owner = get.owner(card)
+        if (player !== owner) {
+          return 0
+        }
+        if (
+          _status.currentPhase !== player ||
+          _status.event.skill !== "cuijue"
+        ) {
+          return num + 3
+        }
+      },
+      aiUseful() {
+        return lib.skill.qiexie.mod.aiValue.apply(this, arguments)
+      },
+    },
     audio: 2,
     trigger: { player: "phaseZhunbeiBegin" },
     forced: true,
@@ -276,7 +296,7 @@ const skills = {
       const result = await player
         .chooseButton(
           [
-            `挈挟：选择${num > 1 ? "至多" : ""}${get.cnNumber(num)}张武将牌当武器牌置入装备区`,
+            `挈挟：选择${num > 1 ? "至多" : ""}${get.cnNumber(num)}张武将置入武器栏`,
             [
               list,
               (item, type, position, noclick, node) => {
@@ -441,7 +461,11 @@ const skills = {
           allowMultiple: false,
           content: lib.element.content.equipCard,
           toself: true,
-          ai: {},
+          ai: {
+            equipValue(card, player, index, raw) {
+              return lib.skill.qiexie.mod.aiValue(player, card, 2)
+            },
+          },
           skills: ["qiexie_destroy"],
         }
         var maxHp = get.infoMaxHp(info[2])
@@ -474,10 +498,14 @@ const skills = {
             } else {
               val *= 0.6
             }
-            return (val += skills.length)
+            return lib.skill.qiexie.mod.aiValue(
+              player,
+              card,
+              val + skills.length,
+            )
           }
         }
-        str += "此牌离开你的装备区时你令之销毁。"
+        str += "此牌离开你的装备区后，改为置入剩余武将牌牌堆。"
         lib.translate[`qiexie_${name}_info`] = str
         var append = ""
         if (skills.length) {
@@ -1086,7 +1114,6 @@ const skills = {
   },
   // 神机
   shenji: {
-    audio: 2,
     usable: 1,
     trigger: { global: "useCardAfter" },
     filter(event, player) {
@@ -1103,9 +1130,9 @@ const skills = {
       if (!storage.some((name) => player.hasUseTarget(name))) {
         return false
       }
-      return game.hasPlayer((current) => {
-        return current.countCards("ej", { type: "equip" })
-      })
+      return game.hasPlayer((current) =>
+        current.countCards("ej", { type: "equip" }),
+      )
     },
     async cost(event, trigger, player) {
       const storage = player
@@ -1133,13 +1160,13 @@ const skills = {
           target.countCards("ej", { type: "equip" }),
         )
         .set("ai", (target) => {
-          const { player, choice } = get.event(),
-            es = target.getCards("ej", { type: "equip" })
+          const { player, choice } = get.event()
+          const es = target.getCards("ej", { type: "equip" })
           if (!choice) {
             return 0
           }
           if (get.attitude(player, target) > 0) {
-            return 10 - Math.min(...es.map((card) => get.equipValue(card)))
+            return 5 - Math.min(...es.map((card) => get.equipValue(card)))
           }
           return Math.max(...es.map((card) => get.equipValue(card)))
         })
@@ -1159,7 +1186,7 @@ const skills = {
       const result = await player
         .choosePlayerCard(
           target,
-          `###神械###将${get.translation(target)}场上一张装备牌当未以此法使用过的延时锦囊牌使用（均使用过后重置）`,
+          `###神械###将${get.translation(target)}场上的一张牌当作延时锦囊牌使用`,
           "ej",
           true,
         )
