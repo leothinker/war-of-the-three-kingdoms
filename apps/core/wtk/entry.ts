@@ -1,4 +1,4 @@
-import { game, lib } from "wtk"
+import { _status, ai, game, get, lib, ui } from "wtk"
 import { boot } from "@/init/index.js"
 import { device, userAgentLowerCase } from "@/util/index.js"
 import { loadBuildInfo } from "@/util/meta.js"
@@ -12,7 +12,7 @@ import "vue/dist/vue.esm-browser.js"
 
     // 预加载脚本
     const { default: preload } = await import("./init/browser.js")
-    await preload({ lib, game })
+    await preload({ lib, game, get, _status, ui, ai })
     lib.buildInfo = await loadBuildInfo((url) => lib.init.promises.json(url))
 
     await boot()

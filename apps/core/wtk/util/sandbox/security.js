@@ -161,8 +161,6 @@ async function initSecurity({ lib, game, ui, get, ai, _status }) {
   topVariables.get = get
   topVariables.ai = ai
   topVariables._status = _status
-
-  return
 }
 
 export const security = {

@@ -4553,19 +4553,6 @@ class Sandbox {
   }
 }
 
-/**
- * @param {any} clazz
- */
-function sealClass(clazz) {
-  sealObjectTree(clazz)
-
-  if (typeof clazz === "function") {
-    sealObjectTree(clazz.prototype)
-  } else if (clazz.constructor) {
-    sealObjectTree(clazz.constructor)
-  }
-}
-
 // FREEZE FROM SOUL!
 /**
  * @param {any} obj

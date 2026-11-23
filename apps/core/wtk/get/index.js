@@ -1055,6 +1055,20 @@ export class Get {
     }
     return str
   }
+  /**
+   * 返回玩家是否处于幸运星状态
+   * @param { Player } player
+   * @returns { boolean }
+   */
+  isLuckyStar(player) {
+    if (player?.hasSkillTag("luckyStar")) {
+      return true
+    }
+    if (_status.connectMode) {
+      return false
+    }
+    return false
+  }
   infoHp(hp) {
     if (typeof hp === "number") {
       return hp

@@ -5,12 +5,7 @@ import * as config from "@/util/config.js"
 import { setOnError } from "@/util/error.ts"
 import { userAgentLowerCase } from "@/util/index.js"
 import { security } from "@/util/sandbox.js"
-import {
-  importCardPack,
-  importCharacterPack,
-  importExtension,
-  importMode,
-} from "./import.js"
+import { importCardPack, importCharacterPack, importMode } from "./import.js"
 import {
   loadCard,
   loadCardPile,
@@ -110,7 +105,8 @@ export async function boot() {
     game.saveConfig("mousewheel", false)
   }
 
-  game.layout = "long2"
+  const layout = "long2"
+  game.layout = layout
 
   await loadCss()
   initSheet()
@@ -136,10 +132,6 @@ export async function boot() {
       lib.translate[`${name}_card_config`] = pack.card[name]
     }
   }
-  for (const name in pack.play) {
-    config.get("all").plays.push(name)
-    lib.translate[`${name}_play_config`] = pack.play[name]
-  }
   for (const name in pack.submode) {
     for (const j in pack.submode[name]) {
       lib.translate[`${name}|${j}`] = pack.submode[name][j]
@@ -155,22 +147,6 @@ export async function boot() {
     config.get("all").mode.push("identity")
     lib.translate.identity = "身份"
     config.get("gameRecord").identity ??= { data: {} }
-  }
-  if (pack.music) {
-    const music = lib.configMenu.audio.config.background_music.item
-    if (
-      typeof lib.device !== "undefined" ||
-      typeof window.require === "function"
-    ) {
-      music.music_custom = "自定义音乐"
-    }
-    config.get("all").background_music = ["music_default"]
-    for (const name in pack.music) {
-      config.get("all").background_music.push(name)
-      music[name] = pack.music[name]
-    }
-    music.music_random = "随机播放"
-    music.music_off = "关闭"
   }
   if (pack.font) {
     ui.css.fontsheet = lib.init.sheet()
@@ -259,10 +235,6 @@ export async function boot() {
     import: game.import.bind(null),
   }
 
-  // if (config.get("layout") == "default") {
-  // 	config.set("layout", "mobile");
-  // }
-
   if (!config.get("touchscreen")) {
     document.addEventListener("mousewheel", ui.click.windowmousewheel, {
       passive: true,
@@ -287,19 +259,6 @@ export async function boot() {
     }
   })
 
-  const extensionlist = await getExtensionList()
-  if (extensionlist.length) {
-    _status.extensionLoading = []
-    _status.extensionLoaded = []
-    for (const i of extensionlist) {
-      await importExtension(i)
-    }
-    if (_status.extensionLoading) {
-      await Promise.all(_status.extensionLoading)
-    }
-    delete _status.extensionLoading
-  }
-
   if (Array.isArray(lib.onprepare) && lib.onprepare.length) {
     _status.onprepare = Object.freeze(
       lib.onprepare.map((fn) => {
@@ -311,18 +270,7 @@ export async function boot() {
 
   const toLoad: Promise<any>[] = []
 
-  let show_splash
-  switch (config.get("show_splash")) {
-    case "off":
-      show_splash = false
-      break
-    case "init":
-      show_splash = !localStorage.getItem("show_splash_off")
-      break
-    case "always":
-      show_splash = true
-      break
-  }
+  const show_splash = !localStorage.getItem("show_splash_off")
   localStorage.removeItem("show_splash_off")
 
   if (localStorage.getItem(`${lib.configprefix}playback`)) {
@@ -624,42 +572,6 @@ export async function boot() {
   game.loop()
 }
 
-async function getExtensionList() {
-  if (localStorage.getItem(`${lib.configprefix}disable_extension`)) return []
-
-  const searchParamsImportExtension = new URLSearchParams(location.search).get(
-    "importExtensionName",
-  )
-
-  window.resetExtension = () => {
-    for (const ext of config.get("extensions")) {
-      game.promises.saveConfig(`extension_${ext}_enable`, false)
-    }
-    localStorage.setItem(`${lib.configprefix}disable_extension`, String(true))
-  }
-
-  const extensions: string[] = config.get("extensions")
-  const toLoad: string[] = []
-  toLoad.addArray(
-    config.get("plays").filter((i) => config.get("all").plays.includes(i)),
-  )
-  toLoad.addArray(extensions)
-
-  if (searchParamsImportExtension) {
-    extensions.push(searchParamsImportExtension)
-    toLoad.push(searchParamsImportExtension)
-    if (!config.has(`extension_${searchParamsImportExtension}_enable`)) {
-      await game.promises.saveConfig(
-        `extension_${searchParamsImportExtension}_enable`,
-        true,
-      )
-    }
-    await game.promises.saveConfig("extensions", extensions)
-  }
-
-  return toLoad
-}
-
 function initSheet() {
   const border_style = config.get("border_style")
   if (
@@ -827,19 +739,19 @@ async function loadCss() {
     ),
     card_style: lib.init.promises.css(
       `${lib.assetURL}theme/style/card`,
-      config.get("card_style"),
+      "ol",
       void 0,
       true,
     ),
     cardback_style: lib.init.promises.css(
       `${lib.assetURL}theme/style/cardback`,
-      config.get("cardback_style"),
+      "ol",
       void 0,
       true,
     ),
     hp_style: lib.init.promises.css(
       `${lib.assetURL}theme/style/hp`,
-      config.get("hp_style"),
+      "glass",
       void 0,
       true,
     ),

@@ -2051,29 +2051,17 @@ const skills = {
           `${currentPlayer.hp}/${currentPlayer.maxHp}/${currentPlayer.hujia}`,
         ]
         node.node.name.innerHTML = get.slimName(item)
-        if (
-          lib.config.buttoncharacter_style === "default" ||
-          lib.config.buttoncharacter_style === "simple"
-        ) {
-          if (lib.config.buttoncharacter_style === "simple") {
-            node.node.group.style.display = "none"
-          }
-          node.classList.add("newstyle")
-          node.node.name.dataset.nature = get.groupnature(
-            get.bordergroup(infoitem),
-          )
-          node.node.group.dataset.nature = get.groupnature(
-            get.bordergroup(infoitem),
-            "raw",
-          )
-        }
+        node.classList.add("newstyle")
+        node.node.name.dataset.nature = get.groupnature(
+          get.bordergroup(infoitem),
+        )
+        node.node.group.dataset.nature = get.groupnature(
+          get.bordergroup(infoitem),
+          "raw",
+        )
         node.node.name.style.top = "8px"
         if (node.node.name.querySelectorAll("br").length >= 4) {
           node.node.name.classList.add("long")
-          if (lib.config.buttoncharacter_style === "old") {
-            node.addEventListener("mouseenter", ui.click.buttonnameenter)
-            node.addEventListener("mouseleave", ui.click.buttonnameleave)
-          }
         }
         node.node.intro.innerHTML = lib.config.intro
         if (!noclick) {

@@ -10,8 +10,6 @@ window.wtk_package = {
     sp: "将星",
     offline: "特卡",
 
-
-
     feihongyingxue: "飞鸿印雪",
     shenwu: "神武再世",
     newjiang: "一将成名",
@@ -23,16 +21,13 @@ window.wtk_package = {
     sbfm: "上兵伐谋",
     // mouding: "谋定天下",
     bingshi: "兵势篇",
-    junwei:'威系列',
-    	swordsman: "武侠篇",
-laoyouji: "友系列",
-junzi:'君子六艺',
-
+    // junwei: "威系列",
+    // swordsman: "武侠篇",
+    // laoyouji: "友系列",
+    // junzi: "君子六艺",
 
     sp2: "将星归汉",
-longxue: "龙血玄黄",
-
-
+    // longxue: "龙血玄黄",
 
     sxrm: "蚀心入魔",
 

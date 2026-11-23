@@ -140,8 +140,11 @@ export class LibInit {
         ) {
           throw new Error("err")
         }
-        for (var i = 1; i < message.length; i++) {
-          message[i] = get.parsedResult(message[i])
+        try {
+          for (var i = 1; i < message.length; i++) {
+            message[i] = get.parsedResult(message[i])
+          }
+        } finally {
         }
       } catch (e) {
         console.log(e)
@@ -396,11 +399,7 @@ export class LibInit {
         } else {
           ui.arena.classList.remove("long")
         }
-        if (game.layout === "long2") {
-          ui.arena.classList.add("slim_player")
-        } else {
-          ui.arena.classList.remove("slim_player")
-        }
+        ui.arena.classList.add("slim_player")
         ui.arena.classList.remove("lslim_player")
         ui.arena.classList.add("uslim_player")
         ui.arena.classList.remove("mslim_player")

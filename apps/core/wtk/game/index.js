@@ -13,7 +13,6 @@
 import { _status, ai, get, lib, ui } from "wtk"
 import { save } from "@/util/config.js"
 import { delay } from "@/util/index.js"
-import { security } from "@/util/sandbox.js"
 import { debounce } from "@/util/utils.js"
 import { Check } from "./check.js"
 import { normalizeConnectAddress } from "./connect-url.js"
@@ -2258,6 +2257,7 @@ export class Game {
       return
     }
 
+    game.sandbox = null
     game.ws.onopen = lib.element.ws.onopen
     game.ws.onmessage = lib.element.ws.onmessage
     game.ws.onerror = lib.element.ws.onerror
@@ -3236,48 +3236,6 @@ export class Game {
         throw new Error("没有文件系统操作权限，无法导入扩展。")
       }
       zip.load(data)
-
-      const importExtensionInfo = async () => {
-        // 标准工程扩展
-        const infoFile = zip.file("info.json")
-        if (infoFile) {
-          _status.importingExtension = true
-          try {
-            const info = JSON.parse(infoFile.asText())
-            await game.import("extension", () => {
-              return Object.assign(info, {
-                config: {},
-              })
-            })
-            if (Array.isArray(_status.extensionLoading)) {
-              await Promise.allSettled(_status.extensionLoading)
-              delete _status.extensionLoading
-            }
-          } catch (error) {
-            console.log(error)
-          }
-          _status.importingExtension = false
-          return
-        }
-
-        // 旧扩展（非esm扩展）
-        const extensionFile = zip.file("extension.js")
-        if (extensionFile) {
-          _status.importingExtension = true
-          try {
-            security.eval(extensionFile.asText())
-            if (Array.isArray(_status.extensionLoading)) {
-              await Promise.allSettled(_status.extensionLoading)
-              delete _status.extensionLoading
-            }
-          } catch (error) {
-            console.log(error)
-          }
-          _status.importingExtension = false
-          return
-        }
-      }
-      await importExtensionInfo()
 
       if (!game.importedPack) {
         throw new Error("此压缩包不是一个扩展")
@@ -6602,7 +6560,7 @@ export class Game {
         list.unshift(arguments[i])
       }
     }
-    const num = parseInt(12, 10)
+    const num = parseInt("12", 10)
     if (list.length > num) {
       list.splice(num)
     }
@@ -9500,7 +9458,6 @@ export class Game {
         logvid = _status.event.getLogv()
       }
     }
-    return
   }
   /**
    * @param { Player } player

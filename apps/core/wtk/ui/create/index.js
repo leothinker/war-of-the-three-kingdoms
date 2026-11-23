@@ -1855,12 +1855,16 @@ export class Create {
         switch (type) {
           case "basic":
             return 0
+          case "chess":
+            return 1.5
           case "trick":
             return 2
           case "delay":
             return 3
           case "equip":
             return 4
+          case "zhenfa":
+            return 5
           default:
             return 6
         }
@@ -1892,8 +1896,8 @@ export class Create {
     dialog.classList.add("scroll1")
     dialog.classList.add("scroll2")
     dialog.classList.add("scroll3")
-    dialog.supportsPagination = Boolean(parseInt(10, 10))
-    dialog.paginationMaxCount.set("character", parseInt(10, 10))
+    dialog.supportsPagination = Boolean(parseInt("10", 10))
+    dialog.paginationMaxCount.set("character", parseInt("10", 10))
     dialog.addEventListener(
       lib.config.touchscreen ? "touchend" : "mouseup",
       () => {
@@ -2613,11 +2617,9 @@ export class Create {
     if (game.layout === "long2") {
       ui.arena.classList.add("long")
     }
-    if (game.layout === "long2") {
-      ui.arena.classList.add("slim_player")
-    }
+    ui.arena.classList.add("slim_player")
     ui.arena.classList.add("uslim_player")
-    ui.window.dataset.player_border = lib.config.player_border
+    ui.window.dataset.player_border = "slim"
     ui.window.dataset.radius_size = "reduce"
     if (game.layout === "mobile") {
       //if(lib.config.textequip=='text') ui.arena.classList.add('textequip');
@@ -2659,6 +2661,7 @@ export class Create {
 
     ui.arena.dataset.player_height = "default"
     ui.arena.dataset.player_height_nova = "short"
+    ui.arena.dataset.target_shake = "off"
     ui.backgroundMusic = document.createElement("audio")
     ui.backgroundMusic.volume = lib.config.volumn_background / 8
     game.playBackgroundMusic()

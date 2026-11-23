@@ -738,7 +738,10 @@ export class Player extends HTMLDivElement {
         .replace(/(?:♥︎|♦︎)/g, '<span style="color: red; ">$&</span>')
         .replace(/\n/g, "<br>")
       player.tips.get(index).css(css)
-      const w = player.node.avatar.clientWidth
+      const double =
+        player.classList.contains("fullskin2") && lib.config.layout !== "long2"
+      const width = player.node.avatar.clientWidth
+      const w = width * (double ? 2 : 1)
       player.style.setProperty("--w", `${w}px`)
       //检查tip的高度，使其不覆盖装备
       game.callHook("checkTipBottom", [player])

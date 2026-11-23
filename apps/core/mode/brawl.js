@@ -1536,8 +1536,8 @@ export default {
         },
       },
     },
-    new_huanhuazhizhan: {
-      name: "幻化三国",
+    huan: {
+      name: "幻",
       mode: "identity",
       intro: [
         "所有角色受到1点伤害时，随机获得一张未加入游戏的武将牌，称为“副将”",
@@ -2301,7 +2301,7 @@ export default {
           for (const i in pack.get) {
             get[i] = pack.get[i]
           }
-          lib.new_huanhuazhizhan = pack
+          lib.huan = pack
         }
         func(pack)
       },
@@ -5428,19 +5428,6 @@ export default {
                 { marginLeft: "6px" },
               )
             }
-            ui.create.node(
-              "button",
-              "导出扩展",
-              this,
-              () => {
-                const str = `{name:"${name}",content:function(){\nif(lib.config.mode=="brawl"){\nif(!lib.storage.scene) lib.storage.scene={};\nif(!lib.storage.scene["${name}"]){\nlib.storage.scene["${name}"]=${get.stringify(scene)};\n_status.extensionscene=true;}\nif(!_status.extensionmade) _status.extensionmade=[];\n_status.extensionmade.push("${name}");\n}}\n}`
-                const extension = {
-                  "extension.js": `game.import("extension",function(lib,game,ui,get,ai,_status){return ${str}})`,
-                }
-                game.importExtension(extension, null, name)
-              },
-              { marginLeft: "6px" },
-            )
           }
         },
         content: {
@@ -5638,9 +5625,7 @@ export default {
                 }
               }
               if (info.linked) {
-                target.classList.add(
-                  `linked${get.is.linked2(target) ? "2" : ""}`,
-                )
+                target.classList.add(`linked${"2"}`)
               }
               if (info.turnedover) {
                 target.classList.add("turnedover")
@@ -6591,22 +6576,6 @@ export default {
                 { marginLeft: "6px" },
               )
             }
-            ui.create.node(
-              "button",
-              "导出扩展",
-              line1,
-              () => {
-                const level = stage.level
-                stage.level = 0
-                const str = `{name:"${name}",content:function(){\nif(lib.config.mode=="brawl"){\nif(!lib.storage.stage) lib.storage.stage={};\nif(!lib.storage.stage["${name}"]){\nlib.storage.stage["${name}"]=${get.stringify(stage)};\n_status.extensionstage=true;}\nif(!_status.extensionmade) _status.extensionmade=[];\n_status.extensionmade.push("${name}");\n}}\n}`
-                stage.level = level
-                const extension = {
-                  "extension.js": `game.import("extension",function(lib,game,ui,get,ai,_status){return ${str}})`,
-                }
-                game.importExtension(extension, null, name)
-              },
-              { marginLeft: "6px" },
-            )
             let noactive = true
             const clickNode = function () {
               if (this.classList.contains("unselectable")) {

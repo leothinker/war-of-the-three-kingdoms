@@ -192,8 +192,6 @@ new FunctionConstructor(
 )
 ```
 
-**安全机制**：使用 `security.getIsolatedsFrom(func)` 获取函数对应的隔离域 Function 构造函数，确保编译代码在正确沙盒中运行。
-
 ## 数组写法
 
 直接传入函数数组是 step 语法的"手动版本"：

@@ -9,7 +9,6 @@
  * @typedef { InstanceType<typeof lib.element.Control> } Control
  */
 
-import dedent from "dedent"
 import { _status, ai, game, get, ui } from "wtk"
 import { defaultSplashs } from "@/init/onload/index.js"
 import {
@@ -28,8 +27,6 @@ import { LibInit } from "./init/index.js"
 import { PoptipManager } from "./poptip.js"
 import skills from "./skill.js"
 import { updateURLs } from "./update-urls.js"
-
-const html = dedent
 
 export class Library {
   configprefix = "wtk_0.9_"
@@ -1072,16 +1069,6 @@ export class Library {
             }
           },
         },
-        show_splash: {
-          name: "显示开始界面",
-          intro: "游戏开始前进入模式选择画面",
-          init: "init",
-          item: {
-            off: "关闭",
-            init: "首次启动",
-            always: "保持开启",
-          },
-        },
         game_speed: {
           name: "游戏速度",
           init: "mid",
@@ -1820,7 +1807,17 @@ export class Library {
           unfrequent: true,
         },
         update: (config, map) => {
-          map.phonelayout.show()
+          if (lib.config.layout === "mobile") {
+            //map.textequip.show();
+            map.phonelayout.show()
+          } else {
+            //map.textequip.hide();
+            if (lib.config.layout === "long2") {
+              map.phonelayout.show()
+            } else {
+              map.phonelayout.hide()
+            }
+          }
           if (lib.config.border_style === "auto") {
             map.autoborder_count.show()
           } else {
@@ -2090,7 +2087,7 @@ export class Library {
         show_charactercardMode: {
           name: "武将资料默认页",
           intro: "弹出武将资料卡时默认打开的页面",
-          init: "skill",
+          init: "intro",
           item: {
             intro: "介绍",
             skill: "技能",
@@ -2515,7 +2512,6 @@ export class Library {
               game.saveConfig("hiddenCharacterPack", [])
               game.saveConfig("hiddenCardPack", [])
               game.saveConfig("hiddenPlayPack", [])
-              game.saveConfig("hiddenBackgroundPack", [])
               setTimeout(() => {
                 this.firstChild.innerHTML = "重置隐藏内容"
                 setTimeout(() => {
@@ -2588,36 +2584,7 @@ export class Library {
           },
           clear: true,
         },
-        redownload_game: {
-          name: "重新下载游戏",
-          onclick() {
-            if (this._clearing) {
-              localStorage.removeItem("wtk_inited")
-              game.reload()
-              return
-            }
-            this._clearing = true
-            this.firstChild.innerHTML = "单击以确认 (3)"
-            setTimeout(() => {
-              this.firstChild.innerHTML = "单击以确认 (2)"
-              setTimeout(() => {
-                this.firstChild.innerHTML = "单击以确认 (1)"
-                setTimeout(() => {
-                  this.firstChild.innerHTML = "重新下载游戏"
-                  delete this._clearing
-                }, 1000)
-              }, 1000)
-            }, 1000)
-          },
-          clear: true,
-        },
-        update: (config, map) => {
-          if (lib.device || lib.node) {
-            map.redownload_game.show()
-          } else {
-            map.redownload_game.hide()
-          }
-        },
+        update: (config, map) => {},
       },
     },
   }
@@ -2767,7 +2734,7 @@ export class Library {
         },
         connect_choice_zhu: {
           name: "主公候选武将数",
-          init: 5,
+          init: 3,
           input: true,
           restart: true,
           onblur(e) {
@@ -2784,7 +2751,7 @@ export class Library {
         },
         connect_limit_zhu: {
           name: "常备主候选武将数",
-          init: "off",
+          init: "5",
           restart: true,
           item: {
             off: "不限制",
@@ -3491,7 +3458,7 @@ export class Library {
         },
         choice_zhu: {
           name: "主公候选武将数",
-          init: 5,
+          init: 3,
           input: true,
           restart: true,
           onblur(e) {
@@ -3508,7 +3475,7 @@ export class Library {
         },
         limit_zhu: {
           name: "常备主候选武将数",
-          init: "off",
+          init: "5",
           restart: true,
           item: {
             off: "不限制",
@@ -4721,36 +4688,6 @@ export class Library {
           name: "禁止扩展玩家进房",
           init: false,
           intro: "禁止开启了扩展的玩家进入房间",
-        },
-        reset_banBlacklist: {
-          name: "重置黑名单",
-          onclick() {
-            if (this.firstChild.innerHTML !== "已重置") {
-              this.firstChild.innerHTML = "已重置"
-              var banBlacklist = []
-              game.saveConfig("banBlacklist", banBlacklist)
-              setTimeout(() => {
-                this.firstChild.innerHTML = "重置黑名单"
-              }, 1000)
-            }
-          },
-          clear: true,
-        },
-        reset_grantedServers: {
-          name: "重置受信任的服务器列表",
-          onclick() {
-            if (this.firstChild.innerHTML !== "已重置") {
-              this.firstChild.innerHTML = "已重置"
-              setTimeout(() => {
-                if (confirm("是否重置游戏让改变的列表生效?")) {
-                  game.reload()
-                  return
-                }
-                this.firstChild.innerHTML = "重置受信任的服务器列表"
-              }, 0)
-            }
-          },
-          clear: true,
         },
       },
     },
@@ -6293,10 +6230,8 @@ export class Library {
       characters.remove("old")
       game.saveConfig("favouriteCharacter", favs)
       game.saveConfig("favouriteMode", favmodes)
-      game.saveConfig("theme", "simple")
       game.saveConfig("cards", lib.config.all.cards)
       game.saveConfig("characters", characters)
-      game.saveConfig("show_splash", "off")
       game.saveConfig("show_favourite", false)
       game.saveConfig("animation", false)
       game.saveConfig("hover_all", false)
@@ -6406,7 +6341,11 @@ export class Library {
         ui.click.skin(target.node.avatar, name)
       }
       if (i === true) {
-        lib.init.layout("mobile")
+        if (lib.config.layout === "long2") {
+          lib.init.layout("mobile")
+        } else {
+          lib.init.layout("long2")
+        }
       }
     },
     /**
@@ -7535,8 +7474,11 @@ export class Library {
           ) {
             throw new Error("err")
           }
-          for (var i = 1; i < message.length; i++) {
-            message[i] = get.parsedResult(message[i])
+          try {
+            for (var i = 1; i < message.length; i++) {
+              message[i] = get.parsedResult(message[i])
+            }
+          } finally {
           }
         } catch (e) {
           console.log(e)
@@ -7576,6 +7518,7 @@ export class Library {
         }
         game.online = false
         game.ws = null
+        game.sandbox = null
       },
     },
     /**

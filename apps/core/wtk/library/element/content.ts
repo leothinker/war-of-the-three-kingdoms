@@ -9391,31 +9391,18 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
           }
           event.dialog.open()
         } else {
-          if (event.seperate) {
-            const controls = event.controls.slice(0)
-            controls.remove("cancel2")
-            if ((event.direct && controls.length === 1) || event.forceDirect) {
-              event.result = {
-                control: event.controls[0],
-                links: get.links([event.controls[0]]),
-              }
-              return
+          const controls = event.controls.slice(0)
+          controls.remove("cancel2")
+          if ((event.direct && controls.length === 1) || event.forceDirect) {
+            event.result = {
+              control: event.controls[0],
+              links: get.links([event.controls[0]]),
             }
-            event.controlbars = []
-            for (const control of event.controls) {
-              event.controlbars.push(ui.create.control([control]))
-            }
-          } else {
-            const controls = event.controls.slice(0)
-            controls.remove("cancel2")
-            if ((event.direct && controls.length === 1) || event.forceDirect) {
-              event.result = {
-                control: event.controls[0],
-                links: get.links([event.controls[0]]),
-              }
-              return
-            }
-            event.controlbar = ui.create.control(event.controls)
+            return
+          }
+          event.controlbars = []
+          for (const control of event.controls) {
+            event.controlbars.push(ui.create.control([control]))
           }
           if (event.dialog) {
             if (Array.isArray(event.dialog)) {
