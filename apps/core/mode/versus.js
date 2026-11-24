@@ -18,21 +18,21 @@ export default {
           group: ["wei", "wu"].randomGet(),
           hp: 4,
           skills: ["xingzhao"],
-          dieAudios: ["tangzi"],
+          dieAudios: ["xf_tangzi"],
         },
         liuqi: {
           sex: "male",
           group: ["shu", "qun"].randomGet(),
           hp: 3,
           skills: ["wenji", "tunjiang"],
-          dieAudios: ["liuqi"],
+          dieAudios: ["sp_liuqi"],
         },
       }
       for (const i in lib.characterPack.mode_versus) {
         lib.character[i] = lib.characterPack.mode_versus[i]
       }
-      delete lib.character.liuqi
-      delete lib.character.tangzi
+      delete lib.character.sp_liuqi
+      delete lib.character.xf_tangzi
       lib.cardPack.mode_versus = [
         "zong",
         "xionghuangjiu",
@@ -6268,7 +6268,7 @@ export default {
     "caifuren",
     "gongsunyuan",
     "yj_jushou",
-    "liuqi",
+    "sp_liuqi",
     "quyi",
     "caiyong",
     "key_yuzuru",
@@ -6383,7 +6383,7 @@ export default {
     "luzhi",
     "zhugeguo",
     "guosi",
-    "tangzi",
+    "xf_tangzi",
     "xf_sufei",
     "caohong",
     "mazhong",

@@ -4697,7 +4697,7 @@ export default {
       "huangjinleishi",
       "re_panfeng",
       "guosi",
-      "liuqi",
+      "sp_liuqi",
       "mangyachang",
       "gaolan",
       "lvkuanglvxiang",
